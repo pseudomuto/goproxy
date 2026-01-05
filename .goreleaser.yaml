@@ -1,0 +1,65 @@
+version: 2
+
+# Project metadata
+project_name: goproxy
+
+# Build configuration
+builds:
+  - skip: true
+
+# Archive configuration
+archives:
+  - id: default
+    ids:
+      - goproxy
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE.txt
+      - README.md
+
+# Checksum configuration
+checksum:
+  name_template: "checksums.txt"
+
+# Snapshot configuration
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+# Changelog configuration
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - "^build:"
+      - "^chore:"
+  groups:
+    - title: Features
+      regexp: "^.*feat[(\\w)]*:+.*$"
+      order: 0
+    - title: Bug Fixes
+      regexp: "^.*fix[(\\w)]*:+.*$"
+      order: 1
+    - title: Others
+      order: 999
+
+# Release configuration
+release:
+  github:
+    owner: pseudomuto
+    name: goproxy
+  draft: false
+  prerelease: auto
+  name_template: "Release {{ .Version }}"
+  header: |
+    ## goproxy - A custom, configurable implementation of the Go proxy protocol.
+
+    ### Installation
+
+    `go get github.com/pseudomuto/goproxy`
+
+  footer: |
+    **Full Changelog**: https://github.com/pseudomuto/goproxy/compare/{{ .PreviousTag }}...{{ .Tag }}
